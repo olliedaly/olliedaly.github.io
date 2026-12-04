@@ -28,5 +28,6 @@ All the tiles, clip-art, WordArt and 88×31 buttons in `images/` were drawn for 
 ## Music
 
 `music/castle_130.mp3` ("castle [130]") is an original track made for this site, so it's free to host.
-It starts on the first click, tap or key press (browsers block sound before that), and the button in the
-bottom-right corner turns it on and off. To use a different song, swap the file name in `music.js`.
+It plays through the Web Audio API, which loops it sample-exactly so there's no gap. It starts on the first
+click, tap or key press (browsers block sound before that), and the button in the bottom-right corner turns it
+on and off. A different song needs its exact loop length set in `music.js`.
