@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-04T16:55:00Z",
+  "repos": [
+    {
+      "name": "face_verif_gen",
+      "description": null,
+      "url": "https://github.com/olliedaly/face_verif_gen",
+      "pushedAt": "2026-12-04T16:49:30Z",
+      "language": "Python"
+    },
+    {
+      "name": "dino_trm",
+      "description": "Does TRM-style recursion help slot-attention object discovery? A controlled null result on frozen DINOv3 features.",
+      "url": "https://github.com/olliedaly/dino_trm",
+      "pushedAt": "2026-11-16T21:41:29Z",
+      "language": "Python"
+    },
+    {
+      "name": "i_use_arc_btw",
+      "description": "Learning ArcFace by fine-tuning DINOv2 with softmax vs ArcFace heads",
+      "url": "https://github.com/olliedaly/i_use_arc_btw",
+      "pushedAt": "2026-11-30T08:25:19Z",
+      "language": "Python"
+    },
+    {
+      "name": "lokata",
+      "description": null,
+      "url": "https://github.com/olliedaly/lokata",
+      "pushedAt": "2026-02-18T10:22:01Z",
+      "language": "Jupyter Notebook"
+    }
+  ]
+}

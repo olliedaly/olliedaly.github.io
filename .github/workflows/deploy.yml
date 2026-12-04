@@ -1,0 +1,71 @@
+# Fetches your pinned GitHub repos into repos.json, then publishes the site to GitHub Pages.
+# Runs on every push to main, every night, and whenever you press "Run workflow" on the Actions tab.
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'   # every night at 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch pinned repos
+        env:
+          # The built-in token can usually read public pins. If this step ever warns that it
+          # couldn't, add a read-only personal access token as a repo secret called PINS_TOKEN.
+          GH_TOKEN: ${{ secrets.PINS_TOKEN || github.token }}
+        run: |
+          set -o pipefail
+          if gh api graphql -F login='${{ github.repository_owner }}' -f query='
+              query($login: String!) {
+                user(login: $login) {
+                  pinnedItems(first: 6, types: REPOSITORY) {
+                    nodes {
+                      ... on Repository {
+                        name
+                        description
+                        url
+                        pushedAt
+                        primaryLanguage { name }
+                      }
+                    }
+                  }
+                }
+              }' > pins.json \
+            && jq -e '.data.user.pinnedItems.nodes | length > 0' pins.json > /dev/null; then
+            jq '{updatedAt: (now | todate),
+                 repos: [.data.user.pinnedItems.nodes[]
+                         | {name, description, url, pushedAt, language: (.primaryLanguage.name // null)}]}' \
+              pins.json > repos.json
+            echo "Updated repos.json:"; cat repos.json
+          else
+            echo "::warning::Couldn't fetch pinned repos, so the saved repos.json will be used."
+          fi
+          rm -f pins.json
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
