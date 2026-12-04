@@ -41,17 +41,12 @@
 
 <div class="marquee"><div class="scroll">*** Welcome to my homepage *** statistics *** computer vision *** sports technology *** please sign my guestbook before you go *** you are now entering the castle ***</div></div>
 
-<!-- Music player: fixed in the bottom-right corner on big screens, under the scrolling bar on phones -->
-<div class="player" id="player-window">
-  <div class="title-bar"><span>♫ Now playing</span><button id="music-close" type="button" aria-label="Stop the music and close the player">×</button></div>
-  <div class="player-body">
-    <div id="yt-player"></div>
-    <p class="np">180db_ [130] · Aphex Twin</p>
-    <div class="player-controls">
-      <button id="music-toggle" type="button">▶ Play music</button>
-      <span id="music-hint" class="hint blink">Click anywhere for music!</span>
-    </div>
-  </div>
+<!-- Music: sound only, with a little on/off button in the bottom-right corner -->
+<div class="music">
+  <span id="music-hint" class="hint blink">Click anywhere for music!</span>
+  <button id="music-btn" class="music-btn" type="button" aria-pressed="false" title="castle [130], made for this site">
+    <img id="music-icon" src="images/speaker_off.gif" alt="" width="16" height="16"> <span id="music-label">Music off</span>
+  </button>
 </div>
 
 <!-- ===================== CASTLE: cloud band ===================== -->

@@ -90,21 +90,14 @@ h1, h2 { margin: 0; font-size: inherit; }
 .ground { bottom: 72px; }
 .shields { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; }
 
-/* music player window */
-.player { position: fixed; right: 12px; bottom: 12px; z-index: 50; width: 216px; box-sizing: border-box;
-  background: #c0c0c0; border: 2px outset #fff; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 11px; text-align: left; }
-.player.closed { display: none; }
-.title-bar { display: flex; justify-content: space-between; align-items: center; padding: 2px 3px 2px 5px;
-  background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; }
-.title-bar button { width: 18px; height: 16px; padding: 0; line-height: 1; font-weight: bold; background: #c0c0c0;
-  border: 2px outset #fff; cursor: pointer; }
-.player-body { padding: 4px; }
-.player-body iframe { display: block; width: 200px; height: 200px; border: 2px inset #fff; box-sizing: content-box; }
-.np { margin: 4px 0 0; font-weight: bold; }
-.player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; }
-.player-controls button { background: #c0c0c0; border: 2px outset #fff; font: inherit; font-weight: bold; padding: 2px 8px; cursor: pointer; }
-.player-controls button:active, .title-bar button:active { border-style: inset; }
-.hint { color: #cc0000; font-weight: bold; }
+/* music on/off button */
+.music { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 8px; }
+.music-btn { display: flex; align-items: center; gap: 5px; background: #c0c0c0; border: 2px outset #fff;
+  font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 11px; font-weight: bold; padding: 3px 8px; cursor: pointer; }
+.music-btn:active { border-style: inset; }
+.music-btn img { image-rendering: pixelated; }
+.hint { background: #ffffcc; border: 1px solid #000; padding: 2px 6px; font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 11px; font-weight: bold; color: #cc0000; }
 .blink { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -112,7 +105,6 @@ h1, h2 { margin: 0; font-size: inherit; }
 @media (max-width: 900px) {
   .deco { display: none; }
   .pink { font-size: 1.6rem; }
-  .player { position: static; margin: 12px auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll { animation: none; padding-left: 0; }

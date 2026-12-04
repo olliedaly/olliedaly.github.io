@@ -1,70 +1,49 @@
-// Background music: 180db_ [130] by Aphex Twin, from the official "Aphex Twin - Topic" upload on YouTube.
-// Browsers don't let a page start sound by itself, so the music tries to start straight away and,
-// if the browser blocks that, starts on the visitor's first click, tap or key press.
-// To change the song, swap VIDEO_ID for another YouTube video's id (the part after "v=").
+// Background music: "castle [130]", an original track made for this site (music/castle_130.mp3).
+// Browsers don't let a page start sound by itself, so it tries straight away and,
+// if that's blocked, starts on the visitor's first click, tap or key press.
+// The little button in the corner turns it on and off. To use a different song, swap the file below.
 
 (function () {
-  var VIDEO_ID = '1ngW6XtOPCc';
-  var win = document.getElementById('player-window');
-  var toggle = document.getElementById('music-toggle');
-  var closeBtn = document.getElementById('music-close');
+  var audio = new Audio('music/castle_130.mp3');
+  audio.loop = true;
+  audio.volume = 0.6;
+  audio.preload = 'auto';
+
+  var btn = document.getElementById('music-btn');
+  var icon = document.getElementById('music-icon');
+  var label = document.getElementById('music-label');
   var hint = document.getElementById('music-hint');
-  var player = null, ready = false, playing = false, wantPlay = false, stopped = false;
+  var turnedOff = false;
 
   function show() {
-    toggle.textContent = playing ? '■ Stop music' : '▶ Play music';
-    hint.style.display = (playing || stopped) ? 'none' : '';
+    var on = !audio.paused;
+    icon.src = on ? 'images/speaker_on.gif' : 'images/speaker_off.gif';
+    label.textContent = on ? 'Music on' : 'Music off';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    hint.style.display = (on || turnedOff) ? 'none' : '';
   }
 
   function play() {
-    stopped = false;
-    if (!ready) { wantPlay = true; return; }
-    player.unMute();
-    player.setVolume(80);
-    player.playVideo();
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { /* blocked until the visitor interacts */ });
   }
 
-  function stop() {
-    stopped = true;
-    wantPlay = false;
-    if (ready) player.pauseVideo();
-    playing = false;
-    show();
-  }
+  audio.addEventListener('play', show);
+  audio.addEventListener('pause', show);
 
-  // First interaction anywhere on the page starts the music, unless the visitor has stopped it.
+  btn.addEventListener('click', function () {
+    if (audio.paused) { turnedOff = false; play(); }
+    else { turnedOff = true; audio.pause(); }
+  });
+
   function firstTouch(e) {
-    if (e.target.closest && e.target.closest('#player-window')) return;
-    if (!playing && !stopped) play();
+    if (btn.contains(e.target)) return;
+    if (audio.paused && !turnedOff) play();
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
     document.addEventListener(ev, firstTouch, true);
   });
 
-  toggle.addEventListener('click', function () { playing ? stop() : play(); });
-  closeBtn.addEventListener('click', function () { stop(); win.classList.add('closed'); });
-
-  window.onYouTubeIframeAPIReady = function () {
-    player = new YT.Player('yt-player', {
-      width: 200,
-      height: 200,
-      videoId: VIDEO_ID,
-      playerVars: { autoplay: 1, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0 },
-      events: {
-        onReady: function () {
-          ready = true;
-          if (wantPlay) play();
-        },
-        onStateChange: function (e) {
-          playing = (e.data === YT.PlayerState.PLAYING);
-          show();
-        }
-      }
-    });
-  };
-
-  var tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
   show();
+  play();
 })();
