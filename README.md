@@ -15,7 +15,7 @@ or straight away if I run the workflow from the Actions tab.
 ## Adding a picture to a project
 
 Put a GIF in the `gifs/` folder named exactly after the repo, for example `gifs/dino_trm.gif`.
-Projects without one show the classic broken-image box. Around 128 × 96 pixels looks best.
+Projects without one show a "picture coming soon" sign. 128 × 96 pixels fits the frame exactly.
 
 ## Guestbook
 

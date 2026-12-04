@@ -1,6 +1,7 @@
 // Builds the projects table from repos.json.
 // repos.json is rewritten every night by .github/workflows/deploy.yml with your current GitHub pins.
 // To give a project a picture, put a GIF named after the repo in the gifs folder, e.g. gifs/dino_trm.gif
+// Repos without one show images/nopic.gif.
 
 (async function () {
   var table = document.getElementById('repo-table');
@@ -33,13 +34,10 @@
     var img = new Image();
     img.alt = r.name + ' preview';
     img.onerror = function () {
-      pic.className = 'pic missing';
-      pic.innerHTML = '';
-      var icon = new Image(16, 16);
-      icon.src = 'images/brokenimg.gif';
-      icon.alt = '';
-      pic.appendChild(icon);
-      pic.appendChild(el('span', '', r.name + '.gif'));
+      // No GIF for this repo yet: show the "picture coming soon" sign instead
+      img.onerror = null;
+      img.alt = 'Picture coming soon';
+      img.src = 'images/nopic.gif';
     };
     img.src = 'gifs/' + encodeURIComponent(r.name) + '.gif';
     pic.appendChild(img);
